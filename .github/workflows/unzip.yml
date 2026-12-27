@@ -1,0 +1,18 @@
+name: Unzip site
+on: push
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o "AI TEACHER 2026.zip"
+          git rm -q "AI TEACHER 2026.zip"
+          touch .nojekyll
+          git add index.html map.html .nojekyll
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git commit -m "Unzip site files"
+          git push
